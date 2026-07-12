@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeVerse Quiz</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<!--  ================= NAVBAR ================= -->
+
+<header>
+
+<div class="logo">
+<i class="fa-solid fa-code"></i>
+<span>Code<span class="blue">Verse</span></span>
+</div>
+
+<nav>
+
+<ul>
+
+<li><a href="#" class="active">Home</a></li>
+<li><a href="#quiz">Quiz</a></li>
+
+</ul>
+
+</nav>
+
+<button id="theme-btn">
+<i class="fa-solid fa-moon"></i>
+</button>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="left">
+
+<div class="tag">
+⚡ Practice • Challenge • Master
+</div>
+
+<h1>
+
+Master
+
+<span>Programming</span>
+
+Quizzes
+
+</h1>
+
+<p>
+
+Test your programming knowledge with interactive quizzes on C, C++, Java, Python, HTML, CSS and JavaScript.
+Improve your skills, challenge yourself, and track your progress.
+
+</p>
+
+<div class="buttons">
+
+<button class="btn1"
+onclick="document.getElementById('languages').scrollIntoView({behavior:'smooth'})">
+
+Start Quiz
+
+<i class="fa-solid fa-arrow-right"></i>
+
+</button>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="glass-card">
+
+<div class="icon">
+<i class="fa-solid fa-trophy"></i>
+</div>
+
+<h2>7 Quiz Categories</h2>
+
+<div class="line"></div>
+
+<p>
+<i class="fa-solid fa-circle-question"></i>
+500+ Quiz Questions
+</p>
+
+<p>
+<i class="fa-solid fa-chart-line"></i>
+Track Your Progress
+</p>
+
+</div>
+
+</div>
+
+</section>
+<!-- ================= QUIZ SECTION ================= -->
+
+<section id="quiz" class="quiz-section">
+
+    <h2>Programming Quizzes</h2>
+
+    <div class="underline"></div>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-laptop-code quiz-icon"></i>
+
+            <h3>Beginner Quiz</h3>
+
+            <p>
+                Learn the basics of programming with simple multiple-choice questions.
+            </p>
+
+            <button onclick="window.location.href='beginnerQuiz.html'">
+                Start Quiz
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-code quiz-icon"></i>
+
+            <h3>Intermediate Quiz</h3>
+
+            <p>
+                Improve your coding knowledge with logic and programming challenges.
+            </p>
+
+            <button onclick="window.location.href='intermediateQuiz.html'">
+                Start Quiz
+            </button>
+
+        </div>
+
+        
+        <div class="card">
+
+            <i class="fa-solid fa-trophy quiz-icon"></i>
+
+            <h3>Advanced Quiz</h3>
+
+            <p>
+                Test your interview preparation with advanced programming questions.
+            </p>
+
+            <button onclick="window.location.href='advancedQuiz.html'">
+                Start Quiz
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-bolt quiz-icon"></i>
+
+            <h3>Daily Challenge</h3>
+
+            <p>
+                Solve one new programming question every day and improve consistently.
+            </p>
+
+            <button onclick="window.location.href='dailyChallenge.html'">
+                Play Now
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-ranking-star quiz-icon"></i>
+
+            <h3>Leaderboard</h3>
+
+            <p>
+                Compare your scores with other learners and climb the leaderboard.
+            </p>
+
+            <button onclick="window.location.href='leaderboard.html'">
+                View Rankings
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-medal quiz-icon"></i>
+
+            <h3>Certificates</h3>
+
+            <p>
+                Earn certificates after successfully completing quizzes and challenges.
+            </p>
+
+            <button onclick="window.location.href='certificates.html'">
+                View Certificates
+            </button>
+
+        </div>
+ <div class="card">
+
+            <i class="fa-solid fa-code quiz-icon"></i>
+
+            <h3>About</h3>
+
+            <p>
+                Improve your coding knowledge with logic and programming challenges.
+            </p>
+
+            <button onclick="window.location.href='about.html'">
+                Start Quiz
+            </button>
+
+        </div>
+    </div>
+
+</section>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <h3>CodeVerse Quiz</h3>
+
+        <p>
+            Practice programming through interactive quizzes and strengthen your coding skills.
+        </p>
+
+        <div class="social-icons">
+
+            <a href="#"><i class="fab fa-github"></i></a>
+
+            <a href="#"><i class="fab fa-linkedin"></i></a>
+
+            <a href="#"><i class="fab fa-instagram"></i></a>
+
+            <a href="#"><i class="fab fa-x-twitter"></i></a>
+
+        </div>
+
+        <p class="copyright">
+            © 2026 CodeVerse • Practice Programming with Interactive Quizzes 🚀
+        </p>
+
+    </div>
+
+</footer>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

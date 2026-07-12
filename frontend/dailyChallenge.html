@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CodeVerse | Daily Challenge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px;
+}
+
+.container{
+width:900px;
+max-width:100%;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+
+h1{
+text-align:center;
+color:#4f46e5;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#666;
+margin-bottom:35px;
+line-height:1.6;
+}
+
+.challenge{
+background:#eef2ff;
+border-left:6px solid #4f46e5;
+padding:25px;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+.challenge h2{
+color:#111827;
+margin-bottom:15px;
+}
+
+.challenge p{
+line-height:1.8;
+color:#444;
+}
+
+textarea{
+width:100%;
+height:250px;
+padding:15px;
+margin-top:20px;
+border:2px solid #4f46e5;
+border-radius:10px;
+resize:vertical;
+font-size:16px;
+outline:none;
+}
+
+button{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+background:#4f46e5;
+color:white;
+font-size:17px;
+cursor:pointer;
+margin-top:20px;
+transition:.3s;
+}
+
+button:hover{
+background:#3730a3;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+margin-top:20px;
+}
+
+#message{
+margin-top:25px;
+font-size:22px;
+text-align:center;
+font-weight:600;
+color:#16a34a;
+}
+
+@media(max-width:768px){
+
+.container{
+padding:20px;
+}
+
+.buttons{
+flex-direction:column;
+}
+
+button{
+width:100%;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>
+
+<i class="fa-solid fa-fire"></i>
+
+Daily Coding Challenge
+
+</h1>
+
+<p class="subtitle">
+
+Complete today's coding challenge to improve your programming and problem-solving skills.
+
+</p>
+
+<div class="challenge">
+
+<h2>Today's Challenge</h2>
+
+<p>
+
+Write a program to find the largest number in an array of integers.
+
+<br><br>
+
+<b>Example:</b>
+
+<br>
+
+Input: 12 45 8 90 33
+
+<br>
+
+Output: 90
+
+</p>
+
+</div>
+
+<h3>Your Solution</h3>
+
+<textarea placeholder="Write your code here..."></textarea>
+
+<div class="buttons">
+
+<button onclick="submitChallenge()">
+<i class="fa-solid fa-paper-plane"></i>
+Submit
+</button>
+
+<button onclick="resetCode()">
+<i class="fa-solid fa-rotate-right"></i>
+Reset
+</button>
+
+<button onclick="goBack()">
+<i class="fa-solid fa-arrow-left"></i>
+Back
+</button>
+
+</div>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+function submitChallenge(){
+
+document.getElementById("message").innerHTML=
+"🎉 Challenge Submitted Successfully! Keep practicing every day.";
+
+}
+
+function resetCode(){
+
+document.querySelector("textarea").value="";
+
+document.getElementById("message").innerHTML="";
+
+}
+
+function goBack(){
+
+window.location.href="index.html";
+
+}
+
+// ================= TIMER =================
+
+let timeLeft = 1800; // 30 minutes
+
+let timerDisplay = document.createElement("h3");
+
+timerDisplay.style.textAlign="center";
+
+timerDisplay.style.color="#dc2626";
+
+timerDisplay.style.marginTop="20px";
+
+document.querySelector(".container")
+.insertBefore(
+timerDisplay,
+document.getElementById("message")
+);
+
+
+function startTimer(){
+
+let timer=setInterval(()=>{
+
+let minutes=Math.floor(timeLeft/60);
+
+let seconds=timeLeft%60;
+
+
+timerDisplay.innerHTML=
+
+"⏳ Time Remaining : "
++minutes+
+":"
++(seconds<10?"0":"")
++seconds;
+
+
+
+timeLeft--;
+
+
+if(timeLeft<0){
+
+clearInterval(timer);
+
+timerDisplay.innerHTML=
+"⌛ Time Finished!";
+
+}
+
+},1000);
+
+}
+
+
+startTimer();
+
+
+
+// ================= POINT SYSTEM =================
+
+
+function addPoints(){
+
+let points =
+Number(localStorage.getItem("points")) || 0;
+
+
+points += 10;
+
+
+localStorage.setItem(
+"points",
+points
+);
+
+
+}
+
+
+
+// Update submit function
+
+const oldSubmit = submitChallenge;
+
+
+submitChallenge=function(){
+
+let code=document.querySelector("textarea").value;
+
+
+if(code.trim()==""){
+
+document.getElementById("message").innerHTML=
+
+"⚠️ Write your code before submitting.";
+
+return;
+
+}
+
+
+addPoints();
+
+
+let points =
+localStorage.getItem("points");
+
+
+document.getElementById("message").innerHTML=
+
+`
+🎉 Challenge Completed Successfully!
+
+<br>
+
+⭐ Points Earned: +10
+
+<br>
+
+🏆 Total Points: ${points}
+
+`;
+
+
+
+localStorage.setItem(
+"completedDate",
+new Date().toDateString()
+);
+
+
+};
+
+
+
+// ================= STREAK SYSTEM =================
+
+
+function updateStreak(){
+
+let streak =
+Number(localStorage.getItem("streak")) || 0;
+
+
+let lastDate =
+localStorage.getItem("completedDate");
+
+
+let today =
+new Date().toDateString();
+
+
+if(lastDate !== today){
+
+streak++;
+
+localStorage.setItem(
+"streak",
+streak
+);
+
+}
+
+
+}
+
+
+
+updateStreak();
+
+
+
+// Display User Stats
+
+
+let stats=document.createElement("div");
+
+
+stats.style.textAlign="center";
+
+stats.style.marginTop="20px";
+
+stats.style.padding="15px";
+
+stats.style.background="#eef2ff";
+
+stats.style.borderRadius="10px";
+
+
+stats.innerHTML=
+
+`
+🔥 Current Streak:
+${localStorage.getItem("streak") || 0}
+
+<br>
+
+⭐ Total Points:
+${localStorage.getItem("points") || 0}
+
+`;
+
+
+
+document.querySelector(".container")
+.appendChild(stats);
+</script>
+
+</body>
+
+</html>
+<script>
+
+let challengeCompleted = false;
+
+
+// Daily challenge database
+
+const challenges = [
+
+{
+title:"Array Maximum Finder",
+question:"Write a program to find the largest number in an array.",
+example:"Input: 12 45 8 90 33\nOutput: 90",
+difficulty:"Easy"
+},
+
+{
+title:"Palindrome Checker",
+question:"Write a program to check whether a string is a palindrome or not.",
+example:"Input: madam\nOutput: Palindrome",
+difficulty:"Easy"
+},
+
+{
+title:"Number Prime Checker",
+question:"Write a program to check whether a given number is prime.",
+example:"Input: 17\nOutput: Prime Number",
+difficulty:"Medium"
+},
+
+{
+title:"Reverse String",
+question:"Write a program to reverse a given string.",
+example:"Input: CodeVerse\nOutput: esreVedoC",
+difficulty:"Easy"
+},
+
+{
+title:"Fibonacci Series",
+question:"Write a program to print Fibonacci numbers up to n terms.",
+example:"Input: 5\nOutput: 0 1 1 2 3",
+difficulty:"Medium"
+}
+
+];
+
+
+// Select today's challenge
+
+let today = new Date().getDate();
+
+let currentChallenge = challenges[today % challenges.length];
+
+
+
+document.querySelector(".challenge").innerHTML = `
+
+<h2>
+
+<i class="fa-solid fa-code"></i>
+
+${currentChallenge.title}
+
+</h2>
+
+<p>
+
+${currentChallenge.question}
+
+<br><br>
+
+<b>Example:</b>
+
+<br>
+
+${currentChallenge.example}
+
+<br><br>
+
+<b>Difficulty:</b>
+
+${currentChallenge.difficulty}
+
+</p>
+
+`;
+
+
+
+// Submit Challenge
+
+function submitChallenge(){
+
+let code = document.querySelector("textarea").value;
+
+
+if(code.trim()==""){
+
+document.getElementById("message").innerHTML =
+"⚠️ Please write your solution before submitting.";
+
+return;
+
+}
+
+
+challengeCompleted=true;
+
+
+document.getElementById("message").innerHTML =
+
+"🎉 Great Job! Challenge Completed Successfully!";
+
+
+localStorage.setItem(
+"challengeStatus",
+"completed"
+);
+
+
+}
+
+
+
+// Reset Code
+
+function resetCode(){
+
+document.querySelector("textarea").value="";
+
+document.getElementById("message").innerHTML="";
+
+}
+
+
+
+// Go Back
+
+function goBack(){
+
+window.location.href="index.html";
+
+}
+
+
+
+// Check previous completion
+
+window.onload=function(){
+
+let status =
+localStorage.getItem("challengeStatus");
+
+
+if(status=="completed"){
+
+document.getElementById("message").innerHTML=
+
+"🔥 You already completed today's challenge!";
+
+}
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
